@@ -100,7 +100,7 @@ jobs:
 
       - name: Trivy imagen publicada
         if: github.event_name == 'push'
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:${{ github.sha }}
           severity: CRITICAL
@@ -108,7 +108,7 @@ jobs:
 
       - name: Trivy pull request
         if: github.event_name == 'pull_request'
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           input: image.tar
           severity: CRITICAL
