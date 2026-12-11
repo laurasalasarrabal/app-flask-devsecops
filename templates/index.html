@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Morgaven Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #38bdf8;
+        }
+        input, button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+        }
+        button {
+            background: #38bdf8;
+            cursor: pointer;
+        }
+        li {
+            background: #1e293b;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Morgaven Tasks</h1>
+    <p>Aplicación Flask - DevSecOps</p>
+
+    <form action="/crear" method="POST">
+        <input name="nombre" placeholder="Nueva tarea" required>
+        <button type="submit">Añadir tarea</button>
+    </form>
+
+    <h2>Listado de tareas</h2>
+
+    <ul>
+        {% for tarea in tareas %}
+            <li>{{ tarea[1] }}</li>
+        {% endfor %}
+    </ul>
+
+    <footer>Laura Salas | 2º ASIR</footer>
+</body>
+</html>
+
