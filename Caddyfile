@@ -1,3 +1,41 @@
-:80 {
+app.morgate.es {
+    @privado {
+        not path /health
+        not remote_ip 79.147.84.183 79.116.208.47
+    }
+    respond @privado "Acceso restringido" 403
     reverse_proxy app:5000
+}
+
+api.morgate.es {
+    @denegado not remote_ip 79.147.84.183 79.116.208.47
+    respond @denegado "Acceso restringido" 403
+
+    rewrite / /api/tareas
+
+    handle /api/tareas {
+        reverse_proxy app:5000
+    }
+
+    handle {
+        respond "Not Found" 404
+    }
+}
+
+morgaven.es, www.morgaven.es {
+    reverse_proxy morgaven-compose:80
+}
+
+uptimekuma.morgaven.es {
+    reverse_proxy sauron-uptime-kuma:3001
+}
+
+ticket.morgaven.es, osticket.morgaven.es {
+    reverse_proxy osticket:80
+}
+
+portainer.morgaven.es {
+    @denegado not remote_ip 79.147.84.183 79.116.208.47
+    respond @denegado "Acceso restringido" 403
+    reverse_proxy portainer:9000
 }
