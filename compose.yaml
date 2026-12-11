@@ -1,7 +1,6 @@
-
 services:
   app:
-    build: .
+    image: ghcr.io/laurasalasarrabal/app-flask-devsecops:latest
     container_name: app-flask
     restart: unless-stopped
     ports:
@@ -31,4 +30,3 @@ volumes:
 networks:
   proxy_net:
     external: true
-
